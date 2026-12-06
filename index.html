@@ -268,15 +268,23 @@ const CATEGORY_KEYWORDS = {
   "\u5375\u30FB\u4E73\u88FD\u54C1": ["\u5375", "\u305F\u307E\u3054", "\u725B\u4E73", "\u30DF\u30EB\u30AF", "\u30C1\u30FC\u30BA", "\u30D0\u30BF\u30FC", "\u751F\u30AF\u30EA\u30FC\u30E0", "\u30E8\u30FC\u30B0\u30EB\u30C8"],
   "\u8C46\u30FB\u5927\u8C46\u88FD\u54C1": ["\u8C46\u8150", "\u7D0D\u8C46", "\u6CB9\u63DA\u3052", "\u539A\u63DA\u3052", "\u5927\u8C46", "\u8C46"],
   "\u7C73\u30FB\u9EBA\u30FB\u30D1\u30F3": ["\u7C73", "\u3054\u98EF", "\u98EF", "\u30D1\u30F3", "\u98DF\u30D1\u30F3", "\u3046\u3069\u3093", "\u305D\u3070", "\u4E2D\u83EF\u9EBA", "\u30D1\u30B9\u30BF", "\u9EBA", "\u9903\u5B50\u306E\u76AE", "\u30E2\u30C1"],
-  "\u8ABF\u5473\u6599\u30FB\u4E7E\u7269": ["\u5473\u564C", "\u91A4\u6CB9", "\u3057\u3087\u3046\u3086", "\u7802\u7CD6", "\u5869", "\u3053\u3057\u3087\u3046", "\u80E1\u6912", "\u30B3\u30B7\u30E7\u30A6", "\u5510\u8F9B\u5B50", "\u5473\u4ED8\u3051", "\u9152", "\u9162", "\u307F\u308A\u3093", "\u6599\u7406\u9152", "\u6CB9", "\u30AA\u30EA\u30FC\u30D6\u30AA\u30A4\u30EB", "\u3054\u307E\u6CB9", "\u30B5\u30E9\u30C0\u6CB9", "\u3060\u3057", "\u3060\u3057\u306E\u7D20", "\u9C39\u7BC0", "\u308F\u304B\u3081", "\u6D77\u82D4", "\u306E\u308A", "\u3053\u3093\u3076", "\u6606\u5E03", "\u5C0F\u9EA6\u7C89", "\u7247\u6817\u7C89", "\u30D1\u30F3\u7C89", "\u30B3\u30F3\u30BD\u30E1", "\u30AB\u30EC\u30FC\u7C89", "\u30AB\u30EC\u30FC\u30EB\u30FC", "\u30BD\u30FC\u30B9", "\u30DD\u30F3\u9162", "\u3081\u3093\u3064\u3086", "\u30B1\u30C1\u30E3\u30C3\u30D7", "\u30DE\u30E8\u30CD\u30FC\u30BA", "\u306F\u3061\u307F\u3064", "\u304D\u306A\u7C89"],
+  "\u8ABF\u5473\u6599\u30FB\u4E7E\u7269": ["\u5473\u564C", "\u91A4\u6CB9", "\u3057\u3087\u3046\u3086", "\u7802\u7CD6", "\u5869", "\u3053\u3057\u3087\u3046", "\u80E1\u6912", "\u30B3\u30B7\u30E7\u30A6", "\u5510\u8F9B\u5B50", "\u5473\u4ED8\u3051", "\u9152", "\u9162", "\u307F\u308A\u3093", "\u6599\u7406\u9152", "\u6CB9", "\u30AA\u30EA\u30FC\u30D6\u30AA\u30A4\u30EB", "\u3054\u307E\u6CB9", "\u30B5\u30E9\u30C0\u6CB9", "\u3060\u3057", "\u3060\u3057\u306E\u7D20", "\u9C39\u7BC0", "\u308F\u304B\u3081", "\u6D77\u82D4", "\u306E\u308A", "\u3053\u3093\u3076", "\u6606\u5E03", "\u5C0F\u9EA6\u7C89", "\u7247\u6817\u7C89", "\u30D1\u30F3\u7C89", "\u30B3\u30F3\u30BD\u30E1", "\u30AB\u30EC\u30FC\u7C89", "\u30AB\u30EC\u30FC\u30EB\u30FC", "\u30BD\u30FC\u30B9", "\u30DD\u30F3\u9162", "\u3081\u3093\u3064\u3086", "\u30B1\u30C1\u30E3\u30C3\u30D7", "\u30DE\u30E8\u30CD\u30FC\u30BA", "\u306F\u3061\u307F\u3064", "\u304D\u306A\u7C89", "\u9D8F\u30AC\u30E9", "\u30AC\u30E9\u30B9\u30FC\u30D7", "\u30B9\u30FC\u30D7\u306E\u7D20", "\u30D6\u30A4\u30E8\u30F3", "\u305F\u308C", "\u30BF\u30EC", "\u30C9\u30EC\u30C3\u30B7\u30F3\u30B0", "\u3075\u308A\u304B\u3051"],
   \u98F2\u6599: ["\u304A\u8336", "\u7DD1\u8336", "\u7D05\u8336", "\u9EA6\u8336", "\u30B3\u30FC\u30D2\u30FC", "\u30B8\u30E5\u30FC\u30B9", "\u30DA\u30C3\u30C8\u30DC\u30C8\u30EB", "\u30DF\u30CD\u30E9\u30EB\u30A6\u30A9\u30FC\u30BF\u30FC", "\u70AD\u9178", "\u30D3\u30FC\u30EB", "\u30C1\u30E5\u30FC\u30CF\u30A4", "\u65E5\u672C\u9152", "\u713C\u914E", "\u30EF\u30A4\u30F3"]
 };
 function categorize(name) {
+  let best = null;
+  let bestLen = 0;
   for (const cat of CATEGORY_ORDER) {
     const kws = CATEGORY_KEYWORDS[cat];
-    if (kws && kws.some((kw) => name.includes(kw))) return cat;
+    if (!kws) continue;
+    for (const kw of kws) {
+      if (kw.length > bestLen && name.includes(kw)) {
+        best = cat;
+        bestLen = kw.length;
+      }
+    }
   }
-  return "\u305D\u306E\u4ED6";
+  return best || "\u305D\u306E\u4ED6";
 }
 function emptyWeek() {
   const w = {};
@@ -590,6 +598,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   const [importOpen, setImportOpen] = useState(false);
   const [photoImportOpen, setPhotoImportOpen] = useState(false);
   const [urlImportOpen, setUrlImportOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const [pendingRequests, setPendingRequests] = useState({});
   const [showRequests, setShowRequests] = useState(false);
   useEffect(() => {
@@ -832,6 +841,19 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   function removeExtra(id) {
     setExtraItems((items) => items.filter((i) => i.id !== id));
   }
+  function addVoiceItems(texts) {
+    const existing = new Set(extraItems.map((i) => i.text.trim()));
+    const seen = new Set();
+    const fresh = [];
+    texts.forEach((t) => {
+      const text = String(t || "").trim();
+      if (!text || existing.has(text) || seen.has(text)) return;
+      seen.add(text);
+      fresh.push({ id: uid(), text, category: categorize(text) });
+    });
+    if (fresh.length) setExtraItems((items) => [...items, ...fresh]);
+    return fresh.length;
+  }
   useEffect(() => {
     if (!loaded) return;
     const ONE_DAY = 24 * 60 * 60 * 1e3;
@@ -894,6 +916,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
       newExtra,
       setNewExtra,
       onAddExtra: addExtra,
+      onOpenVoice: () => setVoiceOpen(true),
       onRemoveExtra: removeExtra,
       categoryOrder,
       setCategoryOrder
@@ -924,7 +947,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
         setRecipeForm(null);
       } : null
     }
-  ), importOpen && /* @__PURE__ */ React.createElement(ImportModal, { onImport: bulkImportRecipes, onClose: () => setImportOpen(false) }), photoImportOpen && /* @__PURE__ */ React.createElement(PhotoImportModal, { onMerge: mergePhotoRecipes, onClose: () => setPhotoImportOpen(false) }), urlImportOpen && /* @__PURE__ */ React.createElement(UrlImportModal, { onMerge: mergePhotoRecipes, onClose: () => setUrlImportOpen(false) }), showRequests && /* @__PURE__ */ React.createElement(PendingRequestsModal, { requests: pendingRequests, onApprove: approveMember, onReject: rejectMember, onClose: () => setShowRequests(false) }), /* @__PURE__ */ React.createElement(BottomNav, { tab, setTab }));
+  ), importOpen && /* @__PURE__ */ React.createElement(ImportModal, { onImport: bulkImportRecipes, onClose: () => setImportOpen(false) }), photoImportOpen && /* @__PURE__ */ React.createElement(PhotoImportModal, { onMerge: mergePhotoRecipes, onClose: () => setPhotoImportOpen(false) }), urlImportOpen && /* @__PURE__ */ React.createElement(UrlImportModal, { onMerge: mergePhotoRecipes, onClose: () => setUrlImportOpen(false) }), voiceOpen && /* @__PURE__ */ React.createElement(VoiceShoppingModal, { onAdd: addVoiceItems, onClose: () => setVoiceOpen(false) }), showRequests && /* @__PURE__ */ React.createElement(PendingRequestsModal, { requests: pendingRequests, onApprove: approveMember, onReject: rejectMember, onClose: () => setShowRequests(false) }), /* @__PURE__ */ React.createElement(BottomNav, { tab, setTab }));
 }
 const C = {
   bg: "#FFFBF6",
@@ -2073,6 +2096,312 @@ function UrlImportModal({ onMerge, onClose }) {
     )
   );
 }
+function Mic(p) {
+  return /* @__PURE__ */ React.createElement(Icon, { ...p }, /* @__PURE__ */ React.createElement("path", { d: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" }), /* @__PURE__ */ React.createElement("path", { d: "M19 10v2a7 7 0 0 1-14 0v-2" }), /* @__PURE__ */ React.createElement("line", { x1: "12", y1: "19", x2: "12", y2: "22" }));
+}
+const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+function VoiceShoppingModal({ onAdd, onClose }) {
+  const [text, setText] = useState("");
+  const [listening, setListening] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  const [items, setItems] = useState(null);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [result, setResult] = useState(null);
+  const recRef = useRef(null);
+  const textRef = useRef("");
+  const errRef = useRef(false);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (recRef.current) {
+        try { recRef.current.abort(); } catch (e) {}
+      }
+    };
+  }, []);
+
+  function updateText(v) {
+    textRef.current = v;
+    setText(v);
+  }
+
+  async function organize(raw) {
+    const t = String(raw || "").trim().slice(0, 1000);
+    if (!t) return;
+    setThinking(true);
+    setErrorMsg("");
+    setItems(null);
+    setResult(null);
+    try {
+      const prompt = `以下は、買い物リストに追加したいものを音声で話した内容の文字起こしです。買うものだけを取り出して、JSON配列で出力してください。
+- 1つの要素に1品目。「あと」「それから」「お願い」などのつなぎ言葉は除く
+- 数量や単位を話していたら「牛乳(2本)」のように括弧で付ける。話していなければ品目名だけにする
+- 音声認識の誤変換と思われる箇所は、買い物の文脈で自然な食品・日用品の名前に直す
+- 同じ品目は1つにまとめる
+- 買うもの以外の内容は無視する
+- 説明文やコードブロック記号は一切出さず、["牛乳","卵(1パック)"] のような文字列の配列だけを出力する
+話した内容: 「${t}」`;
+      const out = await callGemini(prompt);
+      if (!mountedRef.current) return;
+      let parsed;
+      try {
+        parsed = extractJson(out);
+      } catch (parseErr) {
+        throw new Error("整理結果を解析できませんでした。もう一度お試しください。");
+      }
+      if (!Array.isArray(parsed)) throw new Error("整理結果を解析できませんでした。もう一度お試しください。");
+      const seen = new Set();
+      const list = [];
+      parsed.forEach((x) => {
+        const name = String(x || "").trim();
+        if (name && !seen.has(name)) {
+          seen.add(name);
+          list.push({ id: uid(), text: name, checked: true });
+        }
+      });
+      if (list.length === 0) throw new Error("買うものを聞き取れませんでした。もう一度話してみてください。");
+      setItems(list);
+    } catch (err) {
+      if (mountedRef.current) setErrorMsg(err.message || String(err));
+    } finally {
+      if (mountedRef.current) setThinking(false);
+    }
+  }
+
+  function startListening() {
+    if (!SpeechRecognitionCtor || listening || thinking) return;
+    errRef.current = false;
+    setErrorMsg("");
+    setItems(null);
+    setResult(null);
+    const base = textRef.current.trim() ? textRef.current.trim() + "、" : "";
+    const rec = new SpeechRecognitionCtor();
+    rec.lang = "ja-JP";
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.onresult = (e) => {
+      let all = "";
+      for (let i = 0; i < e.results.length; i++) all += e.results[i][0].transcript;
+      updateText(base + all);
+    };
+    rec.onerror = (e) => {
+      if (e.error === "aborted") return;
+      errRef.current = true;
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        setErrorMsg("マイクの使用が許可されていません。ブラウザ(またはアプリ)の設定でマイクを許可してください。");
+      } else if (e.error === "no-speech") {
+        setErrorMsg("声が聞き取れませんでした。もう一度話してください。");
+      } else if (e.error === "network") {
+        setErrorMsg("音声認識に失敗しました。通信状態を確認してください。");
+      } else {
+        setErrorMsg("音声認識でエラーが起きました。もう一度お試しください。");
+      }
+    };
+    rec.onend = () => {
+      recRef.current = null;
+      if (!mountedRef.current) return;
+      setListening(false);
+      if (!errRef.current && textRef.current.trim()) organize(textRef.current);
+    };
+    recRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+    } catch (e) {
+      recRef.current = null;
+      setErrorMsg("音声認識を開始できませんでした。");
+    }
+  }
+
+  function stopListening() {
+    if (recRef.current) {
+      try { recRef.current.stop(); } catch (e) {}
+    }
+  }
+
+  function clearAll() {
+    updateText("");
+    setItems(null);
+    setResult(null);
+    setErrorMsg("");
+  }
+
+  function toggleItem(id) {
+    setItems((list) => list.map((it) => (it.id === id ? { ...it, checked: !it.checked } : it)));
+  }
+  function updateItem(id, value) {
+    setItems((list) => list.map((it) => (it.id === id ? { ...it, text: value } : it)));
+  }
+  function handleAdd() {
+    const selected = items.filter((it) => it.checked && it.text.trim()).map((it) => it.text.trim());
+    const added = onAdd(selected);
+    setResult({ added, skipped: selected.length - added });
+  }
+
+  const supported = !!SpeechRecognitionCtor;
+  const selectedCount = items ? items.filter((it) => it.checked && it.text.trim()).length : 0;
+
+  return /* @__PURE__ */ React.createElement(
+    Modal,
+    { onClose, title: "声で買い物リストに追加" },
+    /* @__PURE__ */ React.createElement("style", null, "@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(225,67,43,.45)}100%{box-shadow:0 0 0 20px rgba(225,67,43,0)}}"),
+    /* @__PURE__ */ React.createElement(
+      "p",
+      { style: { fontSize: 12, color: C.muted, marginTop: 0, lineHeight: 1.6 } },
+      "ほしいものをまとめて話すと、AIが品目ごとに整理します。追加する前に確認できます。"
+    ),
+    result === null &&
+      /* @__PURE__ */ React.createElement(
+        "div",
+        { style: { textAlign: "center", marginBottom: 12 } },
+        /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            onClick: listening ? stopListening : startListening,
+            disabled: !supported || thinking,
+            "aria-label": listening ? "話し終わる" : "話す",
+            style: {
+              width: 72,
+              height: 72,
+              borderRadius: "50%",
+              border: "none",
+              cursor: !supported || thinking ? "default" : "pointer",
+              opacity: !supported || thinking ? 0.4 : 1,
+              background: listening ? C.tomato : C.mustard,
+              color: "#fff",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              animation: listening ? "vpulse 1.2s infinite" : "none"
+            }
+          },
+          /* @__PURE__ */ React.createElement(Mic, { size: 30 })
+        ),
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { fontSize: 12, color: C.muted, marginTop: 8, lineHeight: 1.5 } },
+          !supported
+            ? "この環境では音声認識を使えません。下の入力欄に、キーボードのマイクボタンで話すか、直接入力してください。"
+            : listening
+              ? "聞いています… 話し終わったらもう一度押してください"
+              : text.trim()
+                ? "押すと続けて話せます"
+                : "押して話してください(例: 牛乳と卵と、あと玉ねぎ2個)"
+        )
+      ),
+    result === null &&
+      /* @__PURE__ */ React.createElement("textarea", {
+        value: text,
+        onChange: (e) => updateText(e.target.value),
+        disabled: listening || thinking,
+        rows: 3,
+        placeholder: "話した内容がここに表示されます。直して整理し直すこともできます。",
+        style: { ...inputStyle, resize: "vertical", fontFamily: "'Inter', sans-serif", marginBottom: 8 }
+      }),
+    result === null &&
+      text.trim() &&
+      !listening &&
+      /* @__PURE__ */ React.createElement(
+        "div",
+        { style: { display: "flex", gap: 8, marginBottom: 12 } },
+        /* @__PURE__ */ React.createElement(
+          "button",
+          { onClick: clearAll, disabled: thinking, style: { ...secondaryBtnStyle, flex: "0 0 auto", padding: "8px 14px", fontSize: 13 } },
+          "クリア"
+        ),
+        /* @__PURE__ */ React.createElement(
+          "button",
+          { onClick: () => organize(text), disabled: thinking, style: { ...primaryBtnStyle, padding: "8px 14px", fontSize: 13 } },
+          thinking ? "整理中…" : items ? "整理し直す" : "整理する"
+        )
+      ),
+    thinking &&
+      !items &&
+      /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: C.muted, marginBottom: 12 } }, "AIが品目を整理しています…"),
+    errorMsg &&
+      /* @__PURE__ */ React.createElement("div", { style: { color: C.tomato, fontSize: 13, marginBottom: 12, lineHeight: 1.6 } }, errorMsg),
+    items &&
+      result === null &&
+      /* @__PURE__ */ React.createElement(
+        "div",
+        { style: { display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 } },
+        /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: C.muted } }, "追加する品目を確認してください(名前は直せます)"),
+        items.map((it) =>
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              key: it.id,
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                background: it.checked ? C.panel2 : "transparent",
+                border: `1px solid ${it.checked ? C.mustard : C.line}`,
+                borderRadius: 9,
+                padding: "8px 12px"
+              }
+            },
+            /* @__PURE__ */ React.createElement(
+              "span",
+              {
+                onClick: () => toggleItem(it.id),
+                style: {
+                  width: 16,
+                  height: 16,
+                  borderRadius: 4,
+                  flexShrink: 0,
+                  border: `1.5px solid ${it.checked ? C.mustard : C.muted}`,
+                  background: it.checked ? C.mustard : "transparent",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer"
+                }
+              },
+              it.checked && /* @__PURE__ */ React.createElement(Check, { size: 11, color: "#fff", strokeWidth: 3 })
+            ),
+            /* @__PURE__ */ React.createElement("input", {
+              value: it.text,
+              onChange: (e) => updateItem(it.id, e.target.value),
+              style: {
+                flex: 1,
+                minWidth: 0,
+                background: "transparent",
+                border: "none",
+                borderBottom: `1px dashed ${C.line}`,
+                fontSize: 14,
+                fontWeight: 600,
+                color: C.cream,
+                padding: "2px 0",
+                outline: "none"
+              }
+            }),
+            /* @__PURE__ */ React.createElement("span", { style: { fontSize: 11, color: C.muted, flexShrink: 0 } }, categorize(it.text))
+          )
+        )
+      ),
+    result !== null &&
+      /* @__PURE__ */ React.createElement(
+        "p",
+        { style: { color: C.mustard, fontSize: 14, fontWeight: 700, marginBottom: 14, lineHeight: 1.6 } },
+        `${result.added}件を買い物リストに追加しました` + (result.skipped > 0 ? `(${result.skipped}件は既にリストにあったため除きました)` : "")
+      ),
+    /* @__PURE__ */ React.createElement(
+      "div",
+      { style: { display: "flex", gap: 8 } },
+      /* @__PURE__ */ React.createElement("button", { onClick: onClose, style: secondaryBtnStyle }, result === null ? "キャンセル" : "閉じる"),
+      items &&
+        result === null &&
+        /* @__PURE__ */ React.createElement(
+          "button",
+          { onClick: handleAdd, style: primaryBtnStyle, disabled: selectedCount === 0 || thinking },
+          `選択した${selectedCount}件を追加`
+        )
+    )
+  );
+}
 function ImportModal({ onImport, onClose }) {
   const [text, setText] = useState("");
   const count = text.split(/[\n,、]/).map((s) => s.trim()).filter(Boolean).length;
@@ -2658,7 +2987,7 @@ function AIView({ recipes, mealPrefs, setMealPrefs, todayWeekStart, onMergeRecip
   );
 }
 
-function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onRemoveExtra, categoryOrder, setCategoryOrder }) {
+function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onOpenVoice, onRemoveExtra, categoryOrder, setCategoryOrder }) {
   const [showOrder, setShowOrder] = useState(false);
   const order = categoryOrder && categoryOrder.length ? categoryOrder : CATEGORY_ORDER;
   function moveCategory(index, dir) {
@@ -2853,7 +3182,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
         placeholder: "\u307B\u3057\u3044\u3082\u306E\u3092\u8FFD\u52A0(\u4F8B: \u5375)",
         style: { ...inputStyle, background: "rgba(255,255,255,0.03)" }
       }
-    ), /* @__PURE__ */ React.createElement("button", { onClick: onAddExtra, style: { ...primaryBtnStyle, flex: "0 0 44px", padding: 0 } }, /* @__PURE__ */ React.createElement(Plus, { size: 16, style: { margin: "0 auto" } }))),
+    ), /* @__PURE__ */ React.createElement("button", { onClick: onOpenVoice, "aria-label": "声で追加", title: "声で追加", style: { flex: "0 0 44px", padding: 0, background: C.panel2, border: `1px solid ${C.mustard}`, borderRadius: 9, color: C.mustard, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(Mic, { size: 18 })), /* @__PURE__ */ React.createElement("button", { onClick: onAddExtra, style: { ...primaryBtnStyle, flex: "0 0 44px", padding: 0 } }, /* @__PURE__ */ React.createElement(Plus, { size: 16, style: { margin: "0 auto" } }))),
     grouped.doneEntries.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
       "div",
       {
