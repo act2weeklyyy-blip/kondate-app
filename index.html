@@ -620,6 +620,8 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   const weekKey = useMemo(() => toISODate(weekStart), [weekStart]);
   const week = planByWeek[weekKey] || emptyWeek();
   const [planWeekOffset, setPlanWeekOffset] = useState(0);
+  const shopWeekStart = useMemo(() => addDays(todayWeekStart, planWeekOffset * 7), [todayWeekStart, planWeekOffset]);
+  const shopWeek = planByWeek[toISODate(shopWeekStart)] || emptyWeek();
   const [extraItems, setExtraItems] = useState([]);
   const [checked, setChecked] = useState({});
   const [loaded, setLoaded] = useState(false);
@@ -711,7 +713,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
     DAYS.forEach((d) => {
       SLOTS.forEach((s) => {
         var _a;
-        const rids = ((_a = week[d]) == null ? void 0 : _a[s.key]) || [];
+        const rids = ((_a = shopWeek[d]) == null ? void 0 : _a[s.key]) || [];
         rids.forEach((rid) => {
           const r = recipeMap[rid];
           if (!r) return;
@@ -724,7 +726,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
       });
     });
     return Object.entries(agg).map(([name, amounts]) => ({ name, amounts, category: categorize(name) }));
-  }, [week, recipeMap]);
+  }, [shopWeek, recipeMap]);
   function assignSlot(wk, day, slotKey, recipeId) {
     setPlanByWeek((pbw) => {
       const w = normalizeWeek(pbw[wk] || emptyWeek());
@@ -923,9 +925,25 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   if (!loaded) {
     return /* @__PURE__ */ React.createElement("div", { style: { ...styles.app, alignItems: "center", justifyContent: "center", display: "flex" } }, /* @__PURE__ */ React.createElement(Loader2, { className: "spin", size: 28, color: C.mustard }), /* @__PURE__ */ React.createElement("style", null, `.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}`));
   }
+  const shopWeekLabel = `${formatMonthDay(shopWeekStart)}〜${formatMonthDay(addDays(shopWeekStart, 6))}` + (planWeekOffset === 0 ? "(今週)" : planWeekOffset === 1 ? "(来週)" : "");
+  const shoppingProps = {
+    list: shoppingList,
+    extraItems,
+    checked,
+    onToggle: toggleCheck,
+    newExtra,
+    setNewExtra,
+    onAddExtra: addExtra,
+    onOpenVoice: () => setVoiceOpen(true),
+    onRemoveExtra: removeExtra,
+    categoryOrder,
+    setCategoryOrder,
+    weekLabel: shopWeekLabel
+  };
   return /* @__PURE__ */ React.createElement("div", { style: styles.app }, /* @__PURE__ */ React.createElement("link", { rel: "preconnect", href: "https://fonts.googleapis.com" }), /* @__PURE__ */ React.createElement("style", null, FONT_IMPORT), /* @__PURE__ */ React.createElement(Header, { familyId, saving, onLogout, onResetFamily, onDeleteAccount, pendingCount: Object.keys(pendingRequests).length, onOpenRequests: () => setShowRequests(true) }), /* @__PURE__ */ React.createElement("div", { style: styles.body }, tab === "plan" && /* @__PURE__ */ React.createElement(
-    PlanView,
-    {
+    React.Fragment,
+    null,
+    /* @__PURE__ */ React.createElement(PlanView, {
       planByWeek,
       todayWeekStart,
       weekOffset: planWeekOffset,
@@ -934,7 +952,8 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
       recipeMap,
       onPick: (wk, day, slot) => setPickerFor({ wk, day, slot }),
       onClear: clearSlot
-    }
+    }),
+    /* @__PURE__ */ React.createElement("div", { style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement(ShoppingView, { ...shoppingProps, collapsible: true }))
   ), tab === "recipes" && /* @__PURE__ */ React.createElement(
     RecipesView,
     {
@@ -945,22 +964,11 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
       onPhotoImport: () => setPhotoImportOpen(true),
       onUrlImport: () => setUrlImportOpen(true)
     }
-  ), tab === "shopping" && /* @__PURE__ */ React.createElement(
-    ShoppingView,
-    {
-      list: shoppingList,
-      extraItems,
-      checked,
-      onToggle: toggleCheck,
-      newExtra,
-      setNewExtra,
-      onAddExtra: addExtra,
-      onOpenVoice: () => setVoiceOpen(true),
-      onRemoveExtra: removeExtra,
-      categoryOrder,
-      setCategoryOrder
-    }
-  ), tab === "ai" && /* @__PURE__ */ React.createElement(AIView, {
+  ), tab === "shopping" && /* @__PURE__ */ React.createElement(ShoppingView, {
+    ...shoppingProps,
+    onPrevWeek: () => setPlanWeekOffset((o) => o - 1),
+    onNextWeek: () => setPlanWeekOffset((o) => o + 1)
+  }), tab === "ai" && /* @__PURE__ */ React.createElement(AIView, {
     recipes,
     mealPrefs,
     setMealPrefs,
@@ -3077,8 +3085,25 @@ function AIView({ recipes, mealPrefs, setMealPrefs, todayWeekStart, onMergeRecip
   );
 }
 
-function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onOpenVoice, onRemoveExtra, categoryOrder, setCategoryOrder }) {
+function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onOpenVoice, onRemoveExtra, categoryOrder, setCategoryOrder, weekLabel, onPrevWeek, onNextWeek, collapsible }) {
   const [showOrder, setShowOrder] = useState(false);
+  const [open, setOpen] = useState(() => {
+    if (!collapsible) return true;
+    try {
+      return localStorage.getItem("kondate_plan_shop_open") !== "0";
+    } catch (e) {
+      return true;
+    }
+  });
+  function toggleOpen() {
+    const nv = !open;
+    setOpen(nv);
+    try {
+      localStorage.setItem("kondate_plan_shop_open", nv ? "1" : "0");
+    } catch (e) {
+    }
+  }
+  const weekNavBtn = { width: 28, height: 28, borderRadius: 6, border: `1px solid ${C.line}`, background: C.panel, color: C.mustard, cursor: "pointer", fontSize: 16, lineHeight: 1, padding: 0 };
   const order = categoryOrder && categoryOrder.length ? categoryOrder : CATEGORY_ORDER;
   function moveCategory(index, dir) {
     const next = [...order];
@@ -3094,7 +3119,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
         key: item.name,
         label: item.name,
         amounts: [...item.amounts],
-        category: item.category || "\u305D\u306E\u4ED6",
+        category: item.category || "その他",
         manualIds: []
       };
     });
@@ -3134,6 +3159,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
     [grouped]
   );
   const total = allEntries.length;
+  const uncheckedCount = grouped.groups.reduce((n, g) => n + g.items.length, 0);
   const doneCount = grouped.doneEntries.length;
   function removeEntry(entry) {
     entry.manualIds.forEach((id) => onRemoveExtra(id));
@@ -3152,8 +3178,14 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
     /* @__PURE__ */ React.createElement(
       "div",
       { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 } },
-      /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "'Kalam', cursive", fontSize: 20, color: C.mustard } }, "\u8CB7\u3044\u7269\u30EA\u30B9\u30C8"),
-      /* @__PURE__ */ React.createElement(
+      collapsible ? /* @__PURE__ */ React.createElement(
+        "button",
+        { onClick: toggleOpen, "aria-expanded": open, style: { display: "flex", alignItems: "baseline", gap: 6, background: "transparent", border: "none", padding: 0, cursor: "pointer", textAlign: "left" } },
+        /* @__PURE__ */ React.createElement(ChevronDown, { size: 16, color: C.mustard, style: { transform: open ? "rotate(0deg)" : "rotate(-90deg)", transition: "transform 0.15s", alignSelf: "center" } }),
+        /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "'Kalam', cursive", fontSize: 20, color: C.mustard } }, "買い物リスト"),
+        !open && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12, color: C.muted } }, `(未購入 ${uncheckedCount}件)`)
+      ) : /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "'Kalam', cursive", fontSize: 20, color: C.mustard } }, "買い物リスト"),
+      open && /* @__PURE__ */ React.createElement(
         "button",
         {
           onClick: () => setShowOrder((v) => !v),
@@ -3167,13 +3199,30 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
             cursor: "pointer"
           }
         },
-        "\u5DE1\u56DE\u9806\u3092\u7DE8\u96C6"
+        "巡回順を編集"
       )
     ),
-    showOrder && /* @__PURE__ */ React.createElement(
+    open && weekLabel && /* @__PURE__ */ React.createElement(
+      "div",
+      { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 12, color: C.muted, marginBottom: 10 } },
+      onPrevWeek && /* @__PURE__ */ React.createElement("button", { onClick: onPrevWeek, "aria-label": "前の週", style: weekNavBtn }, "‹"),
+      /* @__PURE__ */ React.createElement("span", null, `${weekLabel}の献立の材料`),
+      onNextWeek && /* @__PURE__ */ React.createElement("button", { onClick: onNextWeek, "aria-label": "次の週", style: weekNavBtn }, "›")
+    ),
+    open && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, padding: "0 0 12px" } }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        value: newExtra,
+        onChange: (e) => setNewExtra(e.target.value),
+        onKeyDown: (e) => e.key === "Enter" && onAddExtra(),
+        placeholder: "ほしいものを追加(例: 卵)",
+        style: { ...inputStyle, background: "rgba(255,255,255,0.03)" }
+      }
+    ), /* @__PURE__ */ React.createElement("button", { onClick: onOpenVoice, "aria-label": "声で追加", title: "声で追加", style: { flex: "0 0 44px", padding: 0, background: C.panel2, border: `1px solid ${C.mustard}`, borderRadius: 9, color: C.mustard, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(Mic, { size: 18 })), /* @__PURE__ */ React.createElement("button", { onClick: onAddExtra, style: { ...primaryBtnStyle, flex: "0 0 44px", padding: 0 } }, /* @__PURE__ */ React.createElement(Plus, { size: 16, style: { margin: "0 auto" } }))),
+    open && showOrder && /* @__PURE__ */ React.createElement(
       "div",
       { style: { background: C.panel2, borderRadius: 10, padding: "10px 12px", marginBottom: 12 } },
-      /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: C.cream, opacity: 0.8, marginBottom: 8 } }, "\u3088\u304F\u884C\u304F\u5E97\u306E\u58F2\u308A\u5834\u9806\u306B\u77E2\u5370\u3067\u4E26\u3079\u66FF\u3048\u308B\u3068\u3001\u8CB7\u3044\u7269\u30EA\u30B9\u30C8\u304C\u305D\u306E\u9806\u756A\u3067\u8868\u793A\u3055\u308C\u307E\u3059\u3002"),
+      /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: C.cream, opacity: 0.8, marginBottom: 8 } }, "よく行く店の売り場順に矢印で並べ替えると、買い物リストがその順番で表示されます。"),
       /* @__PURE__ */ React.createElement(
         "div",
         { style: { display: "flex", flexDirection: "column", gap: 6 } },
@@ -3210,7 +3259,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
                   fontSize: 13
                 }
               },
-              "\u2191"
+              "↑"
             ),
             /* @__PURE__ */ React.createElement(
               "button",
@@ -3228,14 +3277,14 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
                   fontSize: 13
                 }
               },
-              "\u2193"
+              "↓"
             )
           )
         ))
       )
     ),
-    total === 0 && /* @__PURE__ */ React.createElement("p", { style: { color: C.muted, fontSize: 13, padding: "10px 0 16px" } }, "\u732E\u7ACB\u8868\u306B\u30EC\u30B7\u30D4\u3092\u5272\u308A\u5F53\u3066\u308B\u3068\u3001\u6750\u6599\u304C\u81EA\u52D5\u3067\u3053\u3053\u306B\u96C6\u307E\u308A\u307E\u3059\u3002"),
-    grouped.groups.length > 0 && /* @__PURE__ */ React.createElement(
+    open && total === 0 && /* @__PURE__ */ React.createElement("p", { style: { color: C.muted, fontSize: 13, padding: "10px 0 16px" } }, "この週の献立にレシピを割り当てると、材料が自動でここに集まります。"),
+    open && grouped.groups.length > 0 && /* @__PURE__ */ React.createElement(
       "div",
       { style: { display: "flex", flexDirection: "column" } },
       grouped.groups.map((group) => /* @__PURE__ */ React.createElement("div", { key: group.category, style: { marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
@@ -3263,17 +3312,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
         }
       ))))
     ),
-    /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, padding: "10px 0 12px" } }, /* @__PURE__ */ React.createElement(
-      "input",
-      {
-        value: newExtra,
-        onChange: (e) => setNewExtra(e.target.value),
-        onKeyDown: (e) => e.key === "Enter" && onAddExtra(),
-        placeholder: "\u307B\u3057\u3044\u3082\u306E\u3092\u8FFD\u52A0(\u4F8B: \u5375)",
-        style: { ...inputStyle, background: "rgba(255,255,255,0.03)" }
-      }
-    ), /* @__PURE__ */ React.createElement("button", { onClick: onOpenVoice, "aria-label": "声で追加", title: "声で追加", style: { flex: "0 0 44px", padding: 0, background: C.panel2, border: `1px solid ${C.mustard}`, borderRadius: 9, color: C.mustard, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(Mic, { size: 18 })), /* @__PURE__ */ React.createElement("button", { onClick: onAddExtra, style: { ...primaryBtnStyle, flex: "0 0 44px", padding: 0 } }, /* @__PURE__ */ React.createElement(Plus, { size: 16, style: { margin: "0 auto" } }))),
-    grouped.doneEntries.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
+    open && grouped.doneEntries.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 4 } }, /* @__PURE__ */ React.createElement(
       "div",
       {
         style: {
@@ -3285,7 +3324,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
           textTransform: "uppercase"
         }
       },
-      "\u6E08\u307F(24\u6642\u9593\u5F8C\u306B\u81EA\u52D5\u3067\u6D88\u3048\u307E\u3059)"
+      "済み(24時間後に自動で消えます)"
     ), grouped.doneEntries.map((entry) => /* @__PURE__ */ React.createElement(
       ShoppingRow,
       {
