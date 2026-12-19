@@ -620,8 +620,6 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   const weekKey = useMemo(() => toISODate(weekStart), [weekStart]);
   const week = planByWeek[weekKey] || emptyWeek();
   const [planWeekOffset, setPlanWeekOffset] = useState(0);
-  const shopWeekStart = useMemo(() => addDays(todayWeekStart, planWeekOffset * 7), [todayWeekStart, planWeekOffset]);
-  const shopWeek = planByWeek[toISODate(shopWeekStart)] || emptyWeek();
   const [extraItems, setExtraItems] = useState([]);
   const [checked, setChecked] = useState({});
   const [loaded, setLoaded] = useState(false);
@@ -710,23 +708,28 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   }, [recipes]);
   const shoppingList = useMemo(() => {
     const agg = {};
-    DAYS.forEach((d) => {
-      SLOTS.forEach((s) => {
-        var _a;
-        const rids = ((_a = shopWeek[d]) == null ? void 0 : _a[s.key]) || [];
-        rids.forEach((rid) => {
-          const r = recipeMap[rid];
-          if (!r) return;
-          (r.ingredients || []).forEach((ing) => {
-            const key = ing.name.trim();
-            if (!agg[key]) agg[key] = [];
-            if (ing.amount) agg[key].push(ing.amount);
+    // 今週以降のすべての週の献立から、材料をまとめる(過去の週は食べ終わっているので含めない)
+    const fromKey = toISODate(todayWeekStart);
+    Object.keys(planByWeek).filter((k) => k >= fromKey).sort().forEach((wk) => {
+      const w = planByWeek[wk] || {};
+      DAYS.forEach((d) => {
+        SLOTS.forEach((s) => {
+          const rids = (w[d] && w[d][s.key]) || [];
+          rids.forEach((rid) => {
+            const r = recipeMap[rid];
+            if (!r) return;
+            (r.ingredients || []).forEach((ing) => {
+              const key = ing.name.trim();
+              if (!key) return;
+              if (!agg[key]) agg[key] = [];
+              if (ing.amount) agg[key].push(ing.amount);
+            });
           });
         });
       });
     });
     return Object.entries(agg).map(([name, amounts]) => ({ name, amounts, category: categorize(name) }));
-  }, [shopWeek, recipeMap]);
+  }, [planByWeek, todayWeekStart, recipeMap]);
   function assignSlot(wk, day, slotKey, recipeId) {
     setPlanByWeek((pbw) => {
       const w = normalizeWeek(pbw[wk] || emptyWeek());
@@ -925,7 +928,6 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
   if (!loaded) {
     return /* @__PURE__ */ React.createElement("div", { style: { ...styles.app, alignItems: "center", justifyContent: "center", display: "flex" } }, /* @__PURE__ */ React.createElement(Loader2, { className: "spin", size: 28, color: C.mustard }), /* @__PURE__ */ React.createElement("style", null, `.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}`));
   }
-  const shopWeekLabel = `${formatMonthDay(shopWeekStart)}〜${formatMonthDay(addDays(shopWeekStart, 6))}` + (planWeekOffset === 0 ? "(今週)" : planWeekOffset === 1 ? "(来週)" : "");
   const shoppingProps = {
     list: shoppingList,
     extraItems,
@@ -938,7 +940,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
     onRemoveExtra: removeExtra,
     categoryOrder,
     setCategoryOrder,
-    weekLabel: shopWeekLabel
+    note: "今週以降の献立の材料をまとめて表示しています"
   };
   return /* @__PURE__ */ React.createElement("div", { style: styles.app }, /* @__PURE__ */ React.createElement("link", { rel: "preconnect", href: "https://fonts.googleapis.com" }), /* @__PURE__ */ React.createElement("style", null, FONT_IMPORT), /* @__PURE__ */ React.createElement(Header, { familyId, saving, onLogout, onResetFamily, onDeleteAccount, pendingCount: Object.keys(pendingRequests).length, onOpenRequests: () => setShowRequests(true) }), /* @__PURE__ */ React.createElement("div", { style: styles.body }, tab === "plan" && /* @__PURE__ */ React.createElement(
     React.Fragment,
@@ -964,11 +966,7 @@ function MealPlanner({ familyId, user, onLogout, onResetFamily, onDeleteAccount 
       onPhotoImport: () => setPhotoImportOpen(true),
       onUrlImport: () => setUrlImportOpen(true)
     }
-  ), tab === "shopping" && /* @__PURE__ */ React.createElement(ShoppingView, {
-    ...shoppingProps,
-    onPrevWeek: () => setPlanWeekOffset((o) => o - 1),
-    onNextWeek: () => setPlanWeekOffset((o) => o + 1)
-  }), tab === "ai" && /* @__PURE__ */ React.createElement(AIView, {
+  ), tab === "shopping" && /* @__PURE__ */ React.createElement(ShoppingView, shoppingProps), tab === "ai" && /* @__PURE__ */ React.createElement(AIView, {
     recipes,
     mealPrefs,
     setMealPrefs,
@@ -3085,7 +3083,7 @@ function AIView({ recipes, mealPrefs, setMealPrefs, todayWeekStart, onMergeRecip
   );
 }
 
-function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onOpenVoice, onRemoveExtra, categoryOrder, setCategoryOrder, weekLabel, onPrevWeek, onNextWeek, collapsible }) {
+function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExtra, onAddExtra, onOpenVoice, onRemoveExtra, categoryOrder, setCategoryOrder, note, collapsible }) {
   const [showOrder, setShowOrder] = useState(false);
   const [open, setOpen] = useState(() => {
     if (!collapsible) return true;
@@ -3103,7 +3101,6 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
     } catch (e) {
     }
   }
-  const weekNavBtn = { width: 28, height: 28, borderRadius: 6, border: `1px solid ${C.line}`, background: C.panel, color: C.mustard, cursor: "pointer", fontSize: 16, lineHeight: 1, padding: 0 };
   const order = categoryOrder && categoryOrder.length ? categoryOrder : CATEGORY_ORDER;
   function moveCategory(index, dir) {
     const next = [...order];
@@ -3202,13 +3199,7 @@ function ShoppingView({ list, extraItems, checked, onToggle, newExtra, setNewExt
         "巡回順を編集"
       )
     ),
-    open && weekLabel && /* @__PURE__ */ React.createElement(
-      "div",
-      { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 12, color: C.muted, marginBottom: 10 } },
-      onPrevWeek && /* @__PURE__ */ React.createElement("button", { onClick: onPrevWeek, "aria-label": "前の週", style: weekNavBtn }, "‹"),
-      /* @__PURE__ */ React.createElement("span", null, `${weekLabel}の献立の材料`),
-      onNextWeek && /* @__PURE__ */ React.createElement("button", { onClick: onNextWeek, "aria-label": "次の週", style: weekNavBtn }, "›")
-    ),
+    open && note && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: C.muted, textAlign: "center", marginBottom: 10 } }, note),
     open && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 6, padding: "0 0 12px" } }, /* @__PURE__ */ React.createElement(
       "input",
       {

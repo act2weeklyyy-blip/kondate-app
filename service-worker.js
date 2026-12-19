@@ -1,6 +1,6 @@
 // アプリの土台(HTML・アイコン・外部CDNの主要スクリプト)をキャッシュし、
 // Gemini API等の動的な通信には干渉しない設計。
-const CACHE_VERSION = "kondate-v5";
+const CACHE_VERSION = "kondate-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
